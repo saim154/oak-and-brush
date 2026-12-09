@@ -1,2 +1,4 @@
-
 /* Global styles are in App.css */
+body {
+    overflow-x: clip;
+}
