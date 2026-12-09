@@ -127,33 +127,49 @@ function App() {
   const [selectedServices, setSelectedServices] = useState([])
   const [servicesOpen, setServicesOpen] = useState(false)
   const [reviewSent, setReviewSent] = useState(false)
+  const [sending, setSending] = useState('')
+  const [errors, setErrors] = useState({})
 
   function closeMenu() {
     setMenuOpen(false)
   }
 
-  function submitProject(event) {
+  async function sendForm(event, type, extra, onSuccess) {
     event.preventDefault()
+    const form = event.currentTarget
+    const data = { ...Object.fromEntries(new FormData(form)), ...extra, type }
 
-    const formData = new FormData(event.currentTarget)
-    const message = [...formData.entries()]
-      .map(([name, value]) => `${name}: ${value}`)
-      .join('\n')
+    setSending(type)
+    setErrors({})
+    setSent(false)
+    setReviewSent(false)
 
-    const email = 'hello@oakandbrush.com'
-    const subject = 'Project enquiry — Oak & Brush Painting'
+    try {
+      const res = await fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+      if (!res.ok) throw new Error()
+      form.reset()
+      onSuccess()
+    } catch {
+      setErrors({ [type]: 'Sorry, that did not send. Please try again or call us.' })
+    } finally {
+      setSending('')
+    }
+  }
 
-    window.location.href =
-      `mailto:${email}?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(message)}`
-
-    setSent(true)
+  function submitProject(event) {
+    sendForm(event, 'enquiry', { Service: selectedServices.join(', ') }, () => {
+      setSent(true)
+      setSelectedServices([])
+      setServicesOpen(false)
+    })
   }
 
   function submitReview(event) {
-    event.preventDefault()
-    setReviewSent(true)
-    event.currentTarget.reset()
+    sendForm(event, 'review', {}, () => setReviewSent(true))
   }
 
   function handleServiceChange(event, serviceTitle) {
@@ -424,6 +440,7 @@ function App() {
           </div>
 
           <form className="contact-form" onSubmit={submitProject}>
+            <input className="visually-hidden" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-heading">
               <span>01 / YOUR PROJECT</span>
               <h3>Tell us what you have in mind.</h3>
@@ -445,25 +462,25 @@ function App() {
                   autoComplete="tel"
                 />
               </label>
+              <label>
+                Email address
+                <input
+                  type="email"
+                  name="Email"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                />
+              </label>
+            </div>
+
             <label>
-              Email address
+              Where is the project?
               <input
-                type="email"
-                name="Email"
-                placeholder="you@example.com"
-                autoComplete="email"
+                name="Address"
+                placeholder="Town or project address"
+                autoComplete="street-address"
               />
             </label>
-          </div>
-
-          <label>
-            Where is the project?
-            <input
-              name="Address"
-              placeholder="Town or project address"
-              autoComplete="street-address"
-            />
-          </label>
 
             <div className="service-picker">
               <p className="service-picker-label">Services</p>
@@ -515,114 +532,111 @@ function App() {
 
             </div>
 
-          <label>
-            Tell us about the project
-            <textarea
-              name="Project details"
-              rows="4"
-              placeholder="Rooms, timing, colors, or anything else that would help…"
-            />
-          </label>
-
-          <div className="form-actions">
-            <button className="button button-dark" type="submit">
-              SEND ENQUIRY <span>↗</span>
-            </button>
-
-            <button
-              className="reset-button"
-              type="reset"
-              onClick={clearProjectForm}
-            >
-              CLEAR FORM
-            </button>
-          </div>
-
-          {sent && (
-            <p className="form-note">
-              Your email app should open with the enquiry ready to send.
-              Update the example email address in App.jsx before launch.
-            </p>
-          )}
-
-          <p className="form-privacy">
-            We’ll only use these details to get back to you about your project.
-          </p>
-        </form>
-      </section>
-
-      <section className="review-section section-pad">
-        <div>
-          <p className="eyebrow">A KIND WORD GOES A LONG WAY</p>
-          <h2>
-            How did we <em>do?</em>
-          </h2>
-          <p>Had work done by Oak & Brush? We’d love to hear how it went.</p>
-        </div>
-
-        <form
-          className="review-form"
-          onSubmit={(event) => {
-            event.preventDefault()
-            setReviewSent(true)
-            event.currentTarget.reset()
-          }}
-        >
-          <label className="visually-hidden" htmlFor="review">
-            Your review
-          </label>
-
-          <textarea
-            id="review"
-            required
-            placeholder="Write a few words about your experience…"
-            rows="3"
-          />
-
-          <div className="review-form-bottom">
             <label>
-              Your name
-              <input required name="reviewer" placeholder="Your name" />
+              Tell us about the project
+              <textarea
+                name="Project details"
+                rows="4"
+                placeholder="Rooms, timing, colors, or anything else that would help…"
+              />
             </label>
 
-            <button className="text-link" type="submit">
-              SHARE YOUR REVIEW <span>↗</span>
-            </button>
+            <div className="form-actions">
+              <button className="button button-dark" type="submit" disabled={sending !== ''}>
+                SEND ENQUIRY <span>↗</span>
+              </button>
+
+              <button
+                className="reset-button"
+                type="reset"
+                onClick={clearProjectForm}
+              >
+                CLEAR FORM
+              </button>
+            </div>
+
+
+            {sent && <p className="form-note">Thanks! Your enquiry has been sent.</p>}
+            {errors.enquiry && <p className="form-note">{errors.enquiry}</p>}
+
+
+            <p className="form-privacy">
+              We’ll only use these details to get back to you about your project.
+            </p>
+          </form>
+        </section>
+
+        <section className="review-section section-pad">
+          <div>
+            <p className="eyebrow">A KIND WORD GOES A LONG WAY</p>
+            <h2>
+              How did we <em>do?</em>
+            </h2>
+            <p>Had work done by Oak & Brush? We’d love to hear how it went.</p>
           </div>
 
-          {reviewSent && (
-            <p className="form-note">Thanks for sharing your kind words.</p>
-          )}
+          <form
+            className="review-form"
+            onSubmit={submitReview}
+          >
+            <input className="visually-hidden" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <label className="visually-hidden" htmlFor="review">
+              Your review
+            </label>
 
-          <p className="form-privacy">
-            Reviews are not saved yet. Connect a form service to collect them.
+            <textarea
+              id="review"
+              name="review"
+              required
+              placeholder="Write a few words about your experience…"
+              rows="3"
+            />
+
+            <div className="review-form-bottom">
+              <label>
+                Your name
+                <input required name="reviewer" placeholder="Your name" />
+              </label>
+
+              <button className="text-link" type="submit" disabled={sending !== ''}>
+                SHARE YOUR REVIEW <span>↗</span>
+              </button>
+            </div>
+
+            {reviewSent && (
+              <p className="form-note">Thanks for sharing your kind words.</p>
+            )}
+            {errors.review && <p className="form-note">{errors.review}</p>}
+
+            <p className="form-privacy">
+
+            </p>
+          </form>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-top">
+          <Brand light />
+
+          <p>
+            Thoughtful painting for
+            <br />
+            the place you call home.
           </p>
-        </form>
-      </section>
-    </main>
 
-    <footer className="site-footer">
-      <div className="footer-top">
-        <Brand light />
+          <a href="#contact">
+            LET&apos;S TALK <span>↗</span>
+          </a>
+        </div>
 
-        <p>
-          Thoughtful painting for
-          <br />
-          the place you call home.
-        </p>
-
-        <a href="#contact">
-          LET&apos;S TALK <span>↗</span>
-        </a>
-      </div>
-
-      <div className="footer-bottom">
-        <span>© 2026 OAK & BRUSH PAINTING CO.</span>
-        <span>MADE WITH CARE, AND A CLEAN BRUSH ✳</span>
-        <a href="#home">BACK TO TOP ↑</a>
-      </div>
-    </footer>
-  </>
+        <div className="footer-bottom">
+          <span>© 2026 OAK & BRUSH PAINTING CO.</span>
+          <span>MADE WITH CARE, AND A CLEAN BRUSH ✳</span>
+          <a href="#home">BACK TO TOP ↑</a>
+        </div>
+      </footer>
+    </>
   )
 }
 
