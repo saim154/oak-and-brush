@@ -1,5 +1,4 @@
-
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const projects = [
@@ -129,6 +128,15 @@ function App() {
   const [reviewSent, setReviewSent] = useState(false)
   const [sending, setSending] = useState('')
   const [errors, setErrors] = useState({})
+
+  const [reviews, setReviews] = useState([])
+
+  useEffect(() => {
+    fetch('/api/reviews')
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setReviews)
+      .catch(() => { })
+  }, [])
 
   function closeMenu() {
     setMenuOpen(false)
@@ -612,6 +620,14 @@ function App() {
 
             </p>
           </form>
+          <div>
+            {reviews.map((item) => (
+              <blockquote key={item._id}>
+                “{item.review}”
+                <cite> — {item.reviewer}</cite>
+              </blockquote>
+            ))}
+          </div>
         </section>
       </main>
 

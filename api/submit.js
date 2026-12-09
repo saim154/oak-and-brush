@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer'
-
+import { getDb } from '../lib/db.js'
 // Only these fields are accepted, per form type
 const forms = {
     enquiry: {
@@ -40,14 +40,20 @@ export default async function handler(req, res) {
         .join('\n')
 
     try {
+        const db = await getDb()
+        const doc = Object.fromEntries(form.fields.map((name) => [name, clean(name)]))
+        await db.collection(type).insertOne({ ...doc, approved: false, createdAt: new Date() })
+    } catch (error) {
+        console.error('Database error:', error)
+        return res.status(500).json({ error: 'Could not save your message' })
+    }
+
+    // The response is already saved, so an email failure is only logged
+    try {
         const transporter = nodemailer.createTransport({
             service: 'gmail',
-            auth: {
-                user: process.env.GMAIL_USER,
-                pass: process.env.GMAIL_APP_PASSWORD,
-            },
+            auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
         })
-
         await transporter.sendMail({
             from: process.env.GMAIL_USER,
             to: process.env.RECEIVER_EMAIL || process.env.GMAIL_USER,
@@ -55,10 +61,9 @@ export default async function handler(req, res) {
             subject: `${form.subject} - Oak & Brush`,
             text,
         })
-
-        return res.status(200).json({ ok: true })
     } catch (error) {
         console.error('Mail error:', error)
-        return res.status(500).json({ error: 'Could not send your message' })
     }
+
+    return res.status(200).json({ ok: true })
 }
