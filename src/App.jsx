@@ -448,7 +448,7 @@ function App() {
           </div>
 
           <form className="contact-form" onSubmit={submitProject}>
-            <input className="visually-hidden" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <input style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-heading">
               <span>01 / YOUR PROJECT</span>
               <h3>Tell us what you have in mind.</h3>
@@ -587,7 +587,7 @@ function App() {
             className="review-form"
             onSubmit={submitReview}
           >
-            <input className="visually-hidden" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <input style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <label className="visually-hidden" htmlFor="review">
               Your review
             </label>
