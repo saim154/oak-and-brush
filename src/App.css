@@ -110,7 +110,7 @@ select {
   color: #60685f;
 }
 
-.nav-links > a:not(.nav-cta):hover,
+.nav-links>a:not(.nav-cta):hover,
 .text-link:hover {
   color: #a96747;
 }
@@ -462,7 +462,7 @@ select {
   margin-bottom: 17px;
 }
 
-.services-top > p:last-child {
+.services-top>p:last-child {
   font-size: 13px;
   color: #687168;
   line-height: 1.8;
@@ -513,7 +513,7 @@ select {
   max-width: 260px;
 }
 
-.service-card > a {
+.service-card>a {
   position: absolute;
   bottom: 22px;
   right: 25px;
@@ -557,7 +557,7 @@ select {
   color: #d3a588;
 }
 
-.why-copy > p:not(.eyebrow) {
+.why-copy>p:not(.eyebrow) {
   font-size: 12px;
   line-height: 1.9;
   color: #d3dad2;
@@ -595,7 +595,7 @@ select {
   margin: 22px 0;
 }
 
-.contact-intro > p:not(.eyebrow) {
+.contact-intro>p:not(.eyebrow) {
   font-size: 13px;
   color: #697269;
   line-height: 1.8;
@@ -752,7 +752,7 @@ select {
   font-size: 44px;
 }
 
-.review-section > div > p:last-child {
+.review-section>div>p:last-child {
   font-size: 12px;
   color: #687168;
 }
@@ -797,20 +797,20 @@ select {
   color: #f8f7f2;
 }
 
-.footer-top > p {
+.footer-top>p {
   font-family: 'Playfair Display', serif;
   font-size: 18px;
   line-height: 1.4;
   color: #e1e4db;
 }
 
-.footer-top > a:last-child {
+.footer-top>a:last-child {
   font-size: 9px;
   letter-spacing: 0.14em;
   color: #e5bb9c;
 }
 
-.footer-top > a:last-child span {
+.footer-top>a:last-child span {
   margin-left: 12px;
 }
 
@@ -836,6 +836,14 @@ select {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+  border: 0;
+}
+
+/* Keep hidden honeypot inputs at 1px so form input styles don't widen the page */
+.contact-form input.visually-hidden,
+.review-form input.visually-hidden {
+  width: 1px;
+  padding: 0;
   border: 0;
 }
 
@@ -1077,7 +1085,7 @@ select {
     top: 15px;
   }
 
-  .service-card > a {
+  .service-card>a {
     right: 15px;
     bottom: 15px;
   }
@@ -1141,11 +1149,11 @@ select {
     gap: 22px;
   }
 
-  .footer-top > p {
+  .footer-top>p {
     font-size: 15px;
   }
 
-  .footer-top > a:last-child {
+  .footer-top>a:last-child {
     width: 100%;
   }
 
@@ -1159,6 +1167,7 @@ select {
     display: none;
   }
 }
+
 /* Mobile par writing aur contact form side by side */
 @media (max-width: 640px) {
   .contact-section {
@@ -1176,7 +1185,7 @@ select {
     font-size: 27px;
   }
 
-  .contact-intro > p:not(.eyebrow) {
+  .contact-intro>p:not(.eyebrow) {
     font-size: 10px;
   }
 
@@ -1219,6 +1228,7 @@ select {
     font-size: 8px;
   }
 }
+
 /* Mobile navbar: logo upar, chaar navigation links neeche */
 @media (max-width: 640px) {
   .site-header {
@@ -1268,6 +1278,7 @@ select {
     display: none;
   }
 }
+
 /* Mobile par logo aur navigation ek hi line mein */
 @media (max-width: 640px) {
   .site-header {
@@ -1322,7 +1333,7 @@ select {
     font-size: 8px;
   }
 
-  .nav-links > a:not(.nav-cta) {
+  .nav-links>a:not(.nav-cta) {
     white-space: nowrap;
   }
 
@@ -1330,6 +1341,7 @@ select {
     display: none;
   }
 }
+
 .service-picker-control {
   position: relative;
 }
@@ -1386,6 +1398,7 @@ select {
 .service-done:hover {
   background: #a96747;
 }
+
 /* Compact popup rows: checkbox and service name side by side */
 .service-picker-label {
   margin-bottom: 5px;
@@ -1419,6 +1432,7 @@ select {
 .contact-form .service-dropdown .service-option span {
   line-height: 1.2;
 }
+
 /* Compact image on the left, text on the right */
 .why-section {
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
@@ -1478,7 +1492,7 @@ select {
     font-size: 31px;
   }
 
-  .why-copy > p:not(.eyebrow) {
+  .why-copy>p:not(.eyebrow) {
     font-size: 9px;
     line-height: 1.6;
   }
