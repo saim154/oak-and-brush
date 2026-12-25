@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import { useEffect, useState } from 'react'
-=======
-import { useState } from 'react'
->>>>>>> 3cb8ed4 (Update website theme and logo)
 import './App.css'
 
 const projects = [
@@ -480,10 +476,6 @@ function App() {
                   autoComplete="tel"
                 />
               </label>
-<<<<<<< HEAD
-=======
-
->>>>>>> 3cb8ed4 (Update website theme and logo)
               <label>
                 Email address
                 <input
@@ -563,11 +555,7 @@ function App() {
             </label>
 
             <div className="form-actions">
-<<<<<<< HEAD
               <button className="button button-dark" type="submit" disabled={sending !== ''}>
-=======
-              <button className="button button-dark" type="submit">
->>>>>>> 3cb8ed4 (Update website theme and logo)
                 SEND ENQUIRY <span>↗</span>
               </button>
 
@@ -580,19 +568,10 @@ function App() {
               </button>
             </div>
 
-<<<<<<< HEAD
 
             {sent && <p className="form-note">Thanks! Your enquiry has been sent.</p>}
             {errors.enquiry && <p className="form-note">{errors.enquiry}</p>}
 
-=======
-            {sent && (
-              <p className="form-note">
-                Your email app should open with the enquiry ready to send.
-                Update the example email address in App.jsx before launch.
-              </p>
-            )}
->>>>>>> 3cb8ed4 (Update website theme and logo)
 
             <p className="form-privacy">
               We’ll only use these details to get back to you about your project.
@@ -611,7 +590,6 @@ function App() {
 
           <form
             className="review-form"
-<<<<<<< HEAD
             onSubmit={submitReview}
           >
             <input
@@ -621,24 +599,13 @@ function App() {
               autoComplete="off"
               aria-hidden="true"
             />
-=======
-            onSubmit={(event) => {
-              event.preventDefault()
-              setReviewSent(true)
-              event.currentTarget.reset()
-            }}
-          >
->>>>>>> 3cb8ed4 (Update website theme and logo)
             <label className="visually-hidden" htmlFor="review">
               Your review
             </label>
 
             <textarea
               id="review"
-<<<<<<< HEAD
               name="review"
-=======
->>>>>>> 3cb8ed4 (Update website theme and logo)
               required
               placeholder="Write a few words about your experience…"
               rows="3"
@@ -650,11 +617,7 @@ function App() {
                 <input required name="reviewer" placeholder="Your name" />
               </label>
 
-<<<<<<< HEAD
-              <button className="text-link" type="submit" disabled={sending !== ''}>
-=======
               <button className="text-link" type="submit">
->>>>>>> 3cb8ed4 (Update website theme and logo)
                 SHARE YOUR REVIEW <span>↗</span>
               </button>
             </div>
@@ -662,7 +625,6 @@ function App() {
             {reviewSent && (
               <p className="form-note">Thanks for sharing your kind words.</p>
             )}
-<<<<<<< HEAD
             {errors.review && <p className="form-note">{errors.review}</p>}
 
             <p className="form-privacy">
@@ -677,13 +639,6 @@ function App() {
               </blockquote>
             ))}
           </div>
-=======
-
-            <p className="form-privacy">
-              Reviews are not saved yet. Connect a form service to collect them.
-            </p>
-          </form>
->>>>>>> 3cb8ed4 (Update website theme and logo)
         </section>
       </main>
 
