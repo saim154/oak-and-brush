@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { useEffect, useState } from 'react'
+=======
+import { useState } from 'react'
+>>>>>>> 3cb8ed4 (Update website theme and logo)
 import './App.css'
 
 const projects = [
@@ -90,25 +94,20 @@ function Brand({ light = false }) {
     <a
       className={`brand ${light ? 'brand-light' : ''}`}
       href="#home"
-      aria-label="Oak & Brush Painting home"
+      aria-label="Oak and Brush home"
     >
-      <span className="brand-mark">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M9 34 23 9l15 25H9Z" />
-          <path d="M15 34c1-8 5-12 9-15 5 3 8 7 9 15M24 19v15M19 27h10" />
-        </svg>
-      </span>
-
-      <span className="brand-name">
-        OAK <i>&</i> BRUSH
-        <small>PAINTING CO.</small>
-      </span>
+      <img
+        className="brand-logo-image"
+        src="/oak-brush-logo.jpg"
+        alt="Oak & Brush Decorating"
+      />
     </a>
   )
 }
 
 function Photo({ id, alt, className = '' }) {
-  const imageUrl = `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&q=85`
+  const imageUrl =
+    `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1100&q=85`
 
   return (
     <img
@@ -214,7 +213,7 @@ function App() {
             <a href="#services" onClick={closeMenu}>What we do</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>
-              LET'S TALK <span>↗</span>
+              LET&apos;S TALK <span>↗</span>
             </a>
           </nav>
         </div>
@@ -422,7 +421,7 @@ function App() {
 
         <section className="contact-section section-pad" id="contact">
           <div className="contact-intro">
-            <p className="eyebrow">LET'S MAKE YOUR PLACE FEEL RIGHT</p>
+            <p className="eyebrow">LET&apos;S MAKE YOUR PLACE FEEL RIGHT</p>
             <h2>
               A fresh coat.
               <br />
@@ -462,7 +461,12 @@ function App() {
 
             <label>
               Your name
-              <input required name="Name" placeholder="Your name" autoComplete="name" />
+              <input
+                required
+                name="Name"
+                placeholder="Your name"
+                autoComplete="name"
+              />
             </label>
 
             <div className="form-row">
@@ -476,6 +480,10 @@ function App() {
                   autoComplete="tel"
                 />
               </label>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 3cb8ed4 (Update website theme and logo)
               <label>
                 Email address
                 <input
@@ -543,7 +551,6 @@ function App() {
                   </div>
                 )}
               </div>
-
             </div>
 
             <label>
@@ -556,7 +563,11 @@ function App() {
             </label>
 
             <div className="form-actions">
+<<<<<<< HEAD
               <button className="button button-dark" type="submit" disabled={sending !== ''}>
+=======
+              <button className="button button-dark" type="submit">
+>>>>>>> 3cb8ed4 (Update website theme and logo)
                 SEND ENQUIRY <span>↗</span>
               </button>
 
@@ -569,10 +580,19 @@ function App() {
               </button>
             </div>
 
+<<<<<<< HEAD
 
             {sent && <p className="form-note">Thanks! Your enquiry has been sent.</p>}
             {errors.enquiry && <p className="form-note">{errors.enquiry}</p>}
 
+=======
+            {sent && (
+              <p className="form-note">
+                Your email app should open with the enquiry ready to send.
+                Update the example email address in App.jsx before launch.
+              </p>
+            )}
+>>>>>>> 3cb8ed4 (Update website theme and logo)
 
             <p className="form-privacy">
               We’ll only use these details to get back to you about your project.
@@ -591,6 +611,7 @@ function App() {
 
           <form
             className="review-form"
+<<<<<<< HEAD
             onSubmit={submitReview}
           >
             <input
@@ -600,13 +621,24 @@ function App() {
               autoComplete="off"
               aria-hidden="true"
             />
+=======
+            onSubmit={(event) => {
+              event.preventDefault()
+              setReviewSent(true)
+              event.currentTarget.reset()
+            }}
+          >
+>>>>>>> 3cb8ed4 (Update website theme and logo)
             <label className="visually-hidden" htmlFor="review">
               Your review
             </label>
 
             <textarea
               id="review"
+<<<<<<< HEAD
               name="review"
+=======
+>>>>>>> 3cb8ed4 (Update website theme and logo)
               required
               placeholder="Write a few words about your experience…"
               rows="3"
@@ -618,7 +650,11 @@ function App() {
                 <input required name="reviewer" placeholder="Your name" />
               </label>
 
+<<<<<<< HEAD
               <button className="text-link" type="submit" disabled={sending !== ''}>
+=======
+              <button className="text-link" type="submit">
+>>>>>>> 3cb8ed4 (Update website theme and logo)
                 SHARE YOUR REVIEW <span>↗</span>
               </button>
             </div>
@@ -626,6 +662,7 @@ function App() {
             {reviewSent && (
               <p className="form-note">Thanks for sharing your kind words.</p>
             )}
+<<<<<<< HEAD
             {errors.review && <p className="form-note">{errors.review}</p>}
 
             <p className="form-privacy">
@@ -640,6 +677,13 @@ function App() {
               </blockquote>
             ))}
           </div>
+=======
+
+            <p className="form-privacy">
+              Reviews are not saved yet. Connect a form service to collect them.
+            </p>
+          </form>
+>>>>>>> 3cb8ed4 (Update website theme and logo)
         </section>
       </main>
 
@@ -669,5 +713,3 @@ function App() {
 }
 
 export default App
-
-

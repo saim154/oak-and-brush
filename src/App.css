@@ -676,6 +676,7 @@ select {
   color: #4e5a51;
 }
 
+
 .contact-form input,
 .contact-form textarea,
 .contact-form select,
@@ -1508,4 +1509,116 @@ select {
     padding: 10px 8px;
     font-size: 7px;
   }
+}
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo img {
+  display: block;
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .brand-logo img {
+    width: 125px;
+  }
+}
+.brand-logo-image {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.brand-light .brand-logo-image {
+  width: 135px;
+}
+
+@media (max-width: 600px) {
+  .brand-logo-image,
+  .brand-light .brand-logo-image {
+    width: 120px;
+  }
+}
+:root {
+  --olive: #626b43;
+  --olive-dark: #454d30;
+  --olive-light: #e8eadf;
+  --off-white: #f7f5ee;
+  --ink: #292b24;
+}
+
+body,
+#root,
+main {
+  background: var(--off-white);
+  color: var(--ink);
+}
+
+.site-header {
+  background: var(--off-white);
+  border-color: #deded2;
+}
+
+.hero h1,
+.section-heading h2,
+.promise h2,
+.services-top h2,
+.why-copy h2,
+.contact-intro h2,
+.review-section h2 {
+  color: var(--ink);
+}
+
+.hero h1 em,
+.section-heading h2 em,
+.promise h2 em,
+.services-top h2 em,
+.why-copy h2 em,
+.contact-intro h2 em,
+.review-section h2 em,
+.eyebrow,
+.project-meta,
+.service-icon,
+.contact-phone a {
+  color: var(--olive);
+}
+
+.promise,
+.review-section {
+  background: var(--olive-light);
+}
+
+.services-section,
+.contact-form,
+.card {
+  background: var(--off-white);
+}
+
+.why-section,
+.site-footer {
+  background: var(--olive-dark);
+}
+
+.button-dark,
+.nav-cta,
+.button-light {
+  background: var(--olive);
+  color: white;
+  border-color: var(--olive);
+}
+
+.button-dark:hover,
+.nav-cta:hover,
+.button-light:hover {
+  background: var(--olive-dark);
+  border-color: var(--olive-dark);
+}
+.site-header {
+  position: static;
 }

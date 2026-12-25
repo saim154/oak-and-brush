@@ -1,1 +1,59 @@
+<<<<<<< HEAD
 /* Global styles are in App.css */
+=======
+
+/* Global styles are in App.css */:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #292b24;
+  background: #f7f5ee;
+
+  --olive: #626b43;
+  --olive-dark: #454d30;
+  --olive-light: #e8eadf;
+  --off-white: #f7f5ee;
+  --white: #fffefa;
+  --text: #292b24;
+  --muted: #77776d;
+  --border: #deded2;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--off-white);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--off-white);
+  color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--olive-dark);
+}
+
+img {
+  max-width: 100%;
+}
+>>>>>>> 3cb8ed4 (Update website theme and logo)
